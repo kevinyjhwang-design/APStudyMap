@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Schedule — AP Study Map</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+  <nav class="sidebar" id="sidebar"></nav>
+
+  <main class="main-content">
+    <div class="page-header">
+      <h1>Schedule</h1>
+      <p class="subtitle">Plan your study sessions</p>
+    </div>
+
+    <div class="schedule-layout">
+      <div class="card">
+        <h3>Add Study Task</h3>
+        <div class="form-group">
+          <label>Task</label>
+          <input type="text" id="task-title" placeholder="e.g. Review Unit 3 notes" class="input-field"/>
+        </div>
+        <div class="form-group">
+          <label>Course</label>
+          <select id="task-subject" class="select-input">
+            <option value="General">General</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" id="task-date" class="input-field"/>
+        </div>
+        <div class="form-group">
+          <label>Type</label>
+          <select id="task-type" class="select-input">
+            <option value="study">Study</option>
+            <option value="practice">Practice Test</option>
+            <option value="review">Review</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <button id="add-task-btn" class="btn-primary">Add Task</button>
+      </div>
+
+      <div class="card">
+        <div class="tasks-header">
+          <h3>Upcoming Tasks</h3>
+          <input type="text" id="task-search" placeholder="Search..." class="search-input"/>
+        </div>
+        <div id="tasks-container"></div>
+      </div>
+    </div>
+  </main>
+
+  <div id="subject-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Add AP Course</h3>
+        <button class="modal-close" id="close-modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="text" id="subject-search-input" placeholder="Search AP courses..." class="input-field"/>
+        <div id="subject-list" class="subject-list"></div>
+      </div>
+    </div>
+  </div>
+  <div id="modal-overlay" class="modal-overlay hidden"></div>
+
+  <script src="shared.js"></script>
+  <script src="schedule.js"></script>
+</body>
+</html>

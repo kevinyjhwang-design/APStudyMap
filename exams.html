@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Exam Dates — AP Study Map</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+  <nav class="sidebar" id="sidebar"></nav>
+
+  <main class="main-content">
+    <div class="page-header">
+      <h1>2026 AP Exam Dates</h1>
+      <p class="subtitle">College Board AP Exam Schedule</p>
+    </div>
+
+    <div class="exam-filter">
+      <input type="text" id="exam-search" placeholder="Search exams..." class="search-input wide"/>
+      <select id="exam-week-filter" class="select-input" style="max-width:200px">
+        <option value="all">All Weeks</option>
+        <option value="week1">Week 1 (May 4–8)</option>
+        <option value="week2">Week 2 (May 11–15)</option>
+      </select>
+    </div>
+
+    <div id="exam-dates-container"></div>
+  </main>
+
+  <div id="subject-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Add AP Course</h3>
+        <button class="modal-close" id="close-modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="text" id="subject-search-input" placeholder="Search AP courses..." class="input-field"/>
+        <div id="subject-list" class="subject-list"></div>
+      </div>
+    </div>
+  </div>
+  <div id="modal-overlay" class="modal-overlay hidden"></div>
+
+  <script src="shared.js"></script>
+  <script src="exams.js"></script>
+</body>
+</html>

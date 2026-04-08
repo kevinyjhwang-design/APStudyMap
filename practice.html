@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Practice — AP Study Map</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+  <nav class="sidebar" id="sidebar"></nav>
+
+  <main class="main-content">
+    <div class="page-header">
+      <h1>Practice Questions</h1>
+      <p class="subtitle">Test your AP knowledge</p>
+    </div>
+
+    <div class="practice-controls">
+      <select id="practice-subject" class="select-input" style="max-width:300px">
+        <option value="">Choose a subject</option>
+        <option value="calculus-ab">AP Calculus AB</option>
+        <option value="statistics">AP Statistics</option>
+        <option value="biology">AP Biology</option>
+        <option value="chemistry">AP Chemistry</option>
+        <option value="us-history">AP US History</option>
+        <option value="psychology">AP Psychology</option>
+        <option value="english-lang">AP English Language</option>
+        <option value="computer-science">AP Computer Science A</option>
+        <option value="economics-macro">AP Macroeconomics</option>
+      </select>
+      <button id="start-practice-btn" class="btn-primary" style="width:auto;padding:10px 24px">Start Practice</button>
+    </div>
+
+    <div id="practice-area"></div>
+
+    <div id="practice-results" class="hidden">
+      <div class="card" style="max-width:480px;margin:0 auto;text-align:center">
+        <h3>Session Results</h3>
+        <div style="font-size:52px;font-weight:800;color:var(--accent);margin:16px 0" id="score-display"></div>
+        <div id="result-breakdown" style="font-size:13px;color:var(--text2);margin-bottom:20px"></div>
+        <button id="retry-btn" class="btn-secondary">Try Again</button>
+        <button id="new-practice-btn" class="btn-primary" style="width:auto;padding:10px 20px">New Subject</button>
+      </div>
+    </div>
+  </main>
+
+  <div id="subject-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Add AP Course</h3>
+        <button class="modal-close" id="close-modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="text" id="subject-search-input" placeholder="Search AP courses..." class="input-field"/>
+        <div id="subject-list" class="subject-list"></div>
+      </div>
+    </div>
+  </div>
+  <div id="modal-overlay" class="modal-overlay hidden"></div>
+
+  <script src="shared.js"></script>
+  <script src="practice.js"></script>
+</body>
+</html>
